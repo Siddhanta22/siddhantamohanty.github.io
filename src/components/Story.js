@@ -36,9 +36,15 @@ const SCENES = [
     id: 'rest',
     kicker: 'The rest',
     headline: 'Here’s everything else.',
-    body: `Projects, experience, skills, and a terminal-style palette: press ${paletteShortcut()} to jump anywhere.`,
+    // The header's command palette is a desktop control, so touch devices get copy without a shortcut.
+    body: () =>
+      window.matchMedia?.('(hover: none)').matches || window.innerWidth < 768
+        ? 'Projects, experience, skills, and a terminal near the end of the page.'
+        : `Projects, experience, skills, and a terminal-style palette: press ${paletteShortcut()} to jump anywhere.`,
   },
 ];
+
+const bodyOf = (scene) => (typeof scene.body === 'function' ? scene.body() : scene.body);
 
 const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/Siddhanta22', icon: Github },
@@ -46,7 +52,7 @@ const SOCIALS = [
   { label: 'Email', href: 'mailto:siddhantamohanty22@gmail.com', icon: Mail },
 ];
 
-const SCENE_HEIGHT_VH = 90; // scroll distance per scene
+const SCENE_HEIGHT_VH = 38; // scroll distance per scene: the whole story is about 1.5 screens
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const smooth = (t) => t * t * (3 - 2 * t);
 
@@ -74,7 +80,7 @@ const drawBigText = (text) => (ctx, W, H) => {
   ctx.font = `700 ${size}px ${SANS}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const cy = narrow ? H * 0.27 : H * 0.3;
+  const cy = narrow ? H * 0.25 : H * 0.24;
   lines.forEach((line, i) => ctx.fillText(line, W / 2, cy + (i - (lines.length - 1) / 2) * size * 1.3));
 };
 
@@ -222,13 +228,13 @@ const sampleTargets = (draw, W, H, count) => {
 
 // ---- Component -----------------------------------------------------------------------
 
-const Caption = ({ scene, onOpenItem, first }) => (
+const Caption = ({ scene, onOpenItem, first, onWatch }) => (
   <>
     <p className="font-mono text-xs sm:text-sm tracking-wide text-accent">{scene.kicker}</p>
     <h2 className="mt-3 font-display text-6xl sm:text-7xl xl:text-8xl leading-[0.92] text-fg text-balance">
       {scene.headline}
     </h2>
-    <p className="mt-5 text-lg text-muted leading-relaxed max-w-xl">{scene.body}</p>
+    <p className="mt-5 text-lg text-muted leading-relaxed max-w-xl">{bodyOf(scene)}</p>
     {scene.action && (
       <button
         type="button"
@@ -254,7 +260,14 @@ const Caption = ({ scene, onOpenItem, first }) => (
         >
           <FileText className="w-5 h-5" /> View Résumé
         </button>
-        {SOCIALS.map(({ label, href, icon: Icon }) => (
+        <button
+          type="button"
+          onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-fg/40 text-fg font-semibold hover:bg-fg hover:text-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+        >
+          <Mail className="w-5 h-5" /> Contact
+        </button>
+        {SOCIALS.filter((s) => s.label !== 'Email').map(({ label, href, icon: Icon }) => (
           <a
             key={label}
             href={href}
@@ -269,6 +282,15 @@ const Caption = ({ scene, onOpenItem, first }) => (
         ))}
       </div>
     )}
+    {first && onWatch && (
+      <button
+        type="button"
+        onClick={onWatch}
+        className="mt-2 -ml-1 px-1 inline-flex items-center gap-2 min-h-[44px] text-muted hover:text-accent font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 rounded"
+      >
+        Watch the story <span aria-hidden="true">↓</span>
+      </button>
+    )}
   </>
 );
 
@@ -277,6 +299,8 @@ const Story = ({ onOpenItem }) => {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const [scene, setScene] = useState(0);
+  // The pinned story is opt-in: the hero is a single screen until the visitor asks for more.
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (reduced) return undefined;
@@ -348,7 +372,7 @@ const Story = ({ onOpenItem }) => {
       if (rect.bottom < 0 || rect.top > H) return;
 
       const total = rect.height - H;
-      const prog = clamp(-rect.top / total) * (S - 1);
+      const prog = total > 0 ? clamp(-rect.top / total) * (S - 1) : 0; // closed hero has nothing to scrub
       const active = Math.round(prog);
       if (active !== lastScene) { lastScene = active; setScene(active); }
 
@@ -401,10 +425,21 @@ const Story = ({ onOpenItem }) => {
     window.scrollTo({ top: top + (index / (SCENES.length - 1)) * total + 2, behavior: 'smooth' });
   };
 
+  // Opening the story grows the section, then moves to the first scene once that has laid out.
+  useEffect(() => {
+    if (!open) return undefined;
+    const id = requestAnimationFrame(() => jumpTo(1));
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  const skipStory = () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+
   // Reduced motion: the same story as plain, stacked content with no pinned canvas.
   if (reduced) {
     return (
       <section className="min-h-screen pt-32 pb-16 bg-bg">
+        <h1 className="sr-only">Siddhanta Mohanty, software engineer</h1>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-20">
           {SCENES.map((s, i) => (
             <div key={s.id}>
@@ -417,15 +452,25 @@ const Story = ({ onOpenItem }) => {
   }
 
   return (
-    <section ref={sectionRef} style={{ height: `${(SCENES.length - 1) * SCENE_HEIGHT_VH + 100}vh` }} className="relative">
+    <section ref={sectionRef} style={{ height: open ? `${(SCENES.length - 1) * SCENE_HEIGHT_VH + 100}vh` : '100vh' }} className="relative">
       <div className="sticky top-0 h-screen overflow-hidden bg-bg">
+        <h1 className="sr-only">Siddhanta Mohanty, software engineer</h1>
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full" />
+        {open && (
+          <button
+            type="button"
+            onClick={skipStory}
+            className="absolute top-24 right-4 md:right-16 lg:right-20 z-10 inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-line bg-bg/70 text-sm text-muted hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+          >
+            Skip story <span aria-hidden="true">↓</span>
+          </button>
+        )}
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-bg via-bg/80 to-transparent pointer-events-none" />
 
         {/* The visible caption shows one scene at a time; screen readers get the others here. */}
         <div className="sr-only">
           {SCENES.filter((_, i) => i !== scene).map((s) => (
-            <p key={s.id}>{s.headline} {s.body}</p>
+            <p key={s.id}>{s.headline} {bodyOf(s)}</p>
           ))}
         </div>
 
@@ -440,13 +485,13 @@ const Story = ({ onOpenItem }) => {
                 transition={{ duration: 0.35 }}
                 className="max-w-3xl"
               >
-                <Caption scene={SCENES[scene]} onOpenItem={onOpenItem} first={scene === 0} />
+                <Caption scene={SCENES[scene]} onOpenItem={onOpenItem} first={scene === 0} onWatch={open ? undefined : () => setOpen(true)} />
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
-        <ol className="hidden md:flex flex-col gap-1 absolute right-4 lg:right-8 top-1/2 -translate-y-1/2" aria-label="Story progress">
+        <ol className={`${open ? 'hidden md:flex' : 'hidden'} flex-col gap-1 absolute right-4 lg:right-8 top-1/2 -translate-y-1/2`} aria-label="Story progress">
           {SCENES.map((s, i) => (
             <li key={s.id}>
               <button
