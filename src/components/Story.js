@@ -15,7 +15,7 @@ const SCENES = [
     id: 'self-heal',
     kicker: '01 — Self-Heal',
     headline: 'Then I build them.',
-    body: 'Self-Heal matches a database error to past incidents, explains it, and recommends a fix, delivered straight to Slack.',
+    body: 'Self-Heal catches a database error, explains it against past incidents, and suggests a fix, delivered straight to Slack.',
     action: { label: 'Open the project', section: 'projects', id: 1 },
   },
   {
