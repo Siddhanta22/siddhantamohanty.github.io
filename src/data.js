@@ -6,7 +6,7 @@ export const projects = [
   {
     id: 1,
     title: "Self-Heal System",
-    role: "Personal Project",
+    role: "HCL Internship Hackathon",
     teaser: "Errors reach Slack already explained, with a suggested fix.",
     summary: "Most debugging time goes to reading, not fixing. Self-Heal automates that first pass. Lock timeouts, deadlocks and dropped connections are retried up to three times. Anything still failing is classified by SQLSTATE, matched against past errors with FAISS, and explained by an LLM, then posted to Slack with a severity level and a suggested fix. Engineers can ask follow-up questions in the thread and record what fixed it, so the next similar error starts from that answer.",
     technologies: ["Flask", "LangChain", "FAISS", "RAG", "PostgreSQL", "OpenAI", "Slack"],
