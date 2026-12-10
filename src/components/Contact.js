@@ -8,7 +8,7 @@ import Kicker from './Kicker';
 const EMAIL = 'siddhantamohanty22@gmail.com';
 
 const LINKS = [
-  { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/in/siddhanta-mohanty-13aa92222', label: 'linkedin.com/in/siddhanta-mohanty-​13aa92222' },
+  { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/in/siddhanta-mohanty', label: 'linkedin.com/in/siddhanta-mohanty' },
   { name: 'GitHub', icon: Github, href: 'https://github.com/Siddhanta22', label: 'github.com/Siddhanta22' },
   { name: 'Email', icon: Mail, href: `mailto:${EMAIL}`, label: 'Open in mail app' },
 ];
