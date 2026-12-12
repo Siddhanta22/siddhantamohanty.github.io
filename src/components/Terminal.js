@@ -40,7 +40,7 @@ const COMMANDS = {
   contact: () => ({
     links: [
       { label: 'siddhantamohanty22@gmail.com', href: 'mailto:siddhantamohanty22@gmail.com' },
-      { label: 'linkedin.com/in/siddhanta-mohanty-13aa92222', href: 'https://linkedin.com/in/siddhanta-mohanty-13aa92222' },
+      { label: 'linkedin.com/in/siddhanta-mohanty', href: 'https://linkedin.com/in/siddhanta-mohanty' },
       { label: 'github.com/Siddhanta22', href: 'https://github.com/Siddhanta22' },
     ],
   }),

@@ -80,7 +80,7 @@ const CommandPalette = ({ open, setOpen, darkMode, toggleDarkMode, scrollToSecti
       { id: 'act-mail', label: 'Send an email', detail: EMAIL, icon: Mail, run: () => { window.location.href = `mailto:${EMAIL}`; } },
       { id: 'act-theme', label: darkMode ? 'Switch to light mode' : 'Switch to dark mode', detail: 'Theme', icon: darkMode ? Sun : Moon, run: toggleDarkMode },
       { id: 'act-github', label: 'Open GitHub', detail: 'github.com/Siddhanta22', icon: Github, run: () => openExternal('https://github.com/Siddhanta22') },
-      { id: 'act-linkedin', label: 'Open LinkedIn', detail: 'linkedin.com/in/siddhanta-mohanty-13aa92222', icon: Linkedin, run: () => openExternal('https://linkedin.com/in/siddhanta-mohanty-13aa92222') },
+      { id: 'act-linkedin', label: 'Open LinkedIn', detail: 'linkedin.com/in/siddhanta-mohanty', icon: Linkedin, run: () => openExternal('https://linkedin.com/in/siddhanta-mohanty') },
     ].map((a) => ({ ...a, group: 'Actions' }));
     return [...go, ...roles, ...projs, ...skills, ...actions];
   }, [darkMode, toggleDarkMode, scrollToSection, onOpenItem]);

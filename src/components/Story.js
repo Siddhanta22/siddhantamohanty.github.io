@@ -48,7 +48,7 @@ const bodyOf = (scene) => (typeof scene.body === 'function' ? scene.body() : sce
 
 const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/Siddhanta22', icon: Github },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/siddhanta-mohanty-13aa92222', icon: Linkedin },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/siddhanta-mohanty', icon: Linkedin },
   { label: 'Email', href: 'mailto:siddhantamohanty22@gmail.com', icon: Mail },
 ];
 

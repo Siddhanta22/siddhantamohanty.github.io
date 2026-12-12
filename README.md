@@ -196,7 +196,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## 📞 Contact
 
 - **Email**: siddhantamohanty22@gmail.com
-- **LinkedIn**: [Siddhanta Mohanty](https://linkedin.com/in/siddhanta-mohanty-13aa92222)
+- **LinkedIn**: [Siddhanta Mohanty](https://linkedin.com/in/siddhanta-mohanty)
 - **GitHub**: [siddhantamohanty](https://github.com/siddhantamohanty)
 
 ---
