@@ -45,14 +45,14 @@ export const projects = [
     id: 6,
     title: "Prompt Tracer",
     role: "Personal Project",
-    teaser: "Scores your prompt as you type it, inside ChatGPT, Claude, Grok, and Gemini.",
-    summary: "A Chrome extension that grades prompts in real time against five plain-language checks (detail, clear action, specifics, audience, structure) and shows live feedback in a floating panel on ChatGPT, Claude, Grok, and Gemini.",
-    technologies: ["JavaScript", "Chrome Extension API", "Manifest V3"],
-    impact: "A privacy-first optimizer appends only what a prompt is missing, rule-based by default with optional OpenAI rewriting, and a dashboard charts score trends and platform usage. Everything runs in the browser.",
+    teaser: "Catches API keys, passwords and card numbers in your prompt before it reaches an AI chat.",
+    summary: "A Chrome extension that checks what you type into ChatGPT, Claude, Gemini, Grok, DeepSeek, Copilot, Perplexity and Le Chat. It underlines secrets as you type, holds the send when it finds one, and redacts each value to a tag like [OPENAI_KEY_1] so the AI can still follow the message.",
+    technologies: ["JavaScript", "Chrome Extension (MV3)", "CSS Custom Highlight API", "Playwright"],
+    impact: "It started as a prompt scorer. Testing showed the score measured keywords, not quality, and only worked in English, so I rebuilt it as a leak check. Detection runs entirely on-device with no network requests. On a 3,078-document test set it made 0 false stops and missed 0 planted secrets, and it scans a typical prompt in 0.1 ms.",
     github: "https://github.com/Siddhanta22/prompt_tracer",
     live: null,
     icon: Zap,
-    screenshots: ["/prompt-tracer-1.jpg", "/prompt-tracer-2.jpg"]
+    screenshots: ["/prompt-tracer-1.jpg", "/prompt-tracer-2.jpg", "/prompt-tracer-3.jpg"]
   },
   {
     id: 2,
