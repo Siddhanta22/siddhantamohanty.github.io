@@ -230,8 +230,8 @@ const Projects = ({ openRequest }) => {
                         </a>
                       )}
                       {project.live && (
-                        <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} demo`} className={linkClass}>
-                          <ExternalLink className="w-4 h-4" /> Live demo
+                        <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} ${project.liveLabel || 'demo'}`} className={linkClass}>
+                          <ExternalLink className="w-4 h-4" /> {project.liveLabel || 'Live demo'}
                         </a>
                       )}
                     </div>

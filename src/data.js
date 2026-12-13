@@ -50,7 +50,8 @@ export const projects = [
     technologies: ["JavaScript", "Chrome Extension (MV3)", "CSS Custom Highlight API", "Playwright"],
     impact: "It started as a prompt scorer. Testing showed the score measured keywords, not quality, and only worked in English, so I rebuilt it as a leak check. Detection runs entirely on-device with no network requests. On a 3,078-case test set it reached 100% precision and recall (no false stops, no planted secrets missed), and it scans a 2 KB prompt in a median 0.1 ms.",
     github: "https://github.com/Siddhanta22/prompt_tracer",
-    live: null,
+    live: "https://chromewebstore.google.com/detail/oegclgadngcjbockjcbkkbenfelbcjdc",
+    liveLabel: "Chrome Web Store",
     icon: Zap,
     screenshots: ["/prompt-tracer-1.jpg", "/prompt-tracer-2.jpg", "/prompt-tracer-3.jpg"]
   },
