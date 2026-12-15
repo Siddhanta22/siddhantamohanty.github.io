@@ -4,10 +4,10 @@ import { Code, Brain, Server, Cpu, Settings, Database } from 'lucide-react';
 import {
   SiPython, SiCsharp, SiCplusplus, SiJavascript, SiTypescript, SiHtml5, SiCss3,
   SiPytorch, SiNumpy, SiPandas, SiOpenai,
-  SiFlask, SiDotnet, SiFastapi, SiDjango, SiNextdotjs, SiNodedotjs, SiDocker, SiReact, SiPydantic,
+  SiFlask, SiDotnet, SiFastapi, SiDjango, SiNextdotjs, SiNodedotjs, SiExpress, SiDocker, SiReact, SiTailwindcss, SiPydantic,
   SiRos,
-  SiPostgresql, SiMysql, SiMongodb,
-  SiGit, SiGithub, SiGithubactions, SiPlaywright, SiPrisma, SiPostman, SiTableau, SiAmazonaws, SiGooglecloud, SiVisualstudiocode,
+  SiPostgresql, SiMysql, SiMongodb, SiSqlite,
+  SiGit, SiGithub, SiGithubactions, SiPlaywright, SiVitest, SiVite, SiPrisma, SiVercel, SiFigma, SiPostman, SiTableau, SiAmazonaws, SiGooglecloud, SiVisualstudiocode,
 } from 'react-icons/si';
 import { projects, experiences } from '../data';
 import Kicker from './Kicker';
@@ -48,6 +48,7 @@ export const skillCategories = [
       { name: "AI Agents", ...concept },
       { name: "Tool Calling", ...concept },
       { name: "MCP", ...concept },
+      { name: "Reinforcement Learning", ...concept },
       { name: "Claude API", ...concept },
       { name: "OpenAI API", ...logo(SiOpenai, "#412991") },
       { name: "PyTorch", ...logo(SiPytorch, "#EE4C2C") },
@@ -66,11 +67,13 @@ export const skillCategories = [
       { name: "Django", ...logo(SiDjango, "#092E20") },
       { name: "Next.js", ...logo(SiNextdotjs, "#000000") },
       { name: "Node.js", ...logo(SiNodedotjs, "#339933") },
+      { name: "Express", ...logo(SiExpress, "#000000") },
       { name: "REST APIs", ...concept },
       { name: "SQLAlchemy", ...concept },
       { name: "Pydantic", ...logo(SiPydantic, "#E92063") },
       { name: "Docker", ...logo(SiDocker, "#2496ED") },
       { name: "React", ...logo(SiReact, "#61DAFB") },
+      { name: "Tailwind CSS", ...logo(SiTailwindcss, "#06B6D4") },
     ],
   },
   {
@@ -91,6 +94,7 @@ export const skillCategories = [
       { name: "PostgreSQL", ...logo(SiPostgresql, "#336791") },
       { name: "MySQL", ...logo(SiMysql, "#00758F") },
       { name: "MongoDB", ...logo(SiMongodb, "#13AA52") },
+      { name: "SQLite", ...logo(SiSqlite, "#003B57") },
     ],
   },
   {
@@ -102,7 +106,11 @@ export const skillCategories = [
       { name: "GitHub", ...logo(SiGithub, "#181717") },
       { name: "GitHub Actions", ...logo(SiGithubactions, "#2088FF") },
       { name: "Playwright", ...logo(SiPlaywright, "#2EAD33") },
+      { name: "Vitest", ...logo(SiVitest, "#6E9F18") },
+      { name: "Vite", ...logo(SiVite, "#646CFF") },
       { name: "Prisma", ...logo(SiPrisma, "#0C344B") },
+      { name: "Vercel", ...logo(SiVercel, "#000000") },
+      { name: "Figma", ...logo(SiFigma, "#F24E1E") },
       { name: "Postman", ...logo(SiPostman, "#FF6C37") },
       { name: "Tableau", ...logo(SiTableau, "#E97627") },
       { name: "AWS", ...logo(SiAmazonaws, "#FF9900") },
@@ -117,10 +125,11 @@ const ALIASES = { 'OpenAI API': ['OpenAI'] };
 const norm = (name) => name.toLowerCase();
 
 // Where each skill was actually used, derived from the Projects and Experience data
+// (each item's technologies plus its card-hidden alsoUsed list)
 // so there is no second list to keep in sync. Experience comes first: work counts for more.
 export const evidenceFor = (skillName) => {
   const names = [skillName, ...(ALIASES[skillName] || [])].map(norm);
-  const uses = (item) => item.technologies.some((t) => names.includes(norm(t)));
+  const uses = (item) => [...item.technologies, ...(item.alsoUsed || [])].some((t) => names.includes(norm(t)));
   return [
     ...experiences.filter(uses).map((e) => ({ section: 'experience', id: e.id, label: e.company, kind: 'Experience' })),
     ...projects.filter(uses).map((p) => ({ section: 'projects', id: p.id, label: p.title, kind: 'Project' })),
