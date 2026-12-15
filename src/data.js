@@ -119,7 +119,7 @@ export const experiences = [
       "Contributing to architecture and product discussions, helping shape LMS workflows, feature implementations, and the overall user experience across frontend, backend, and product",
       "Introducing AI-assisted development workflows and coding automation to speed up implementation"
     ],
-    technologies: ["Django", "REST APIs", "React", "TypeScript", "Figma", "AI-assisted development"],
+    technologies: ["Django", "REST APIs", "React", "TypeScript", "Playwright", "Figma", "AI-assisted development"],
     alsoUsed: ["Python"],
     logo: "MAP"
   },
